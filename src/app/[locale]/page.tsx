@@ -10,7 +10,7 @@ export default function Home() {
       </div>
       <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
         <h1 className="text-6xl font-bold text-gray-800 mb-6">
-          agentevocale.com
+        vocalassistants.com
         </h1>
         <p className="text-3xl text-gray-600">
           Coming soon
