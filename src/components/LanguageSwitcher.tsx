@@ -43,7 +43,7 @@ export function LanguageSwitcher() {
       >
         {locales.map((locale) => (
           <option key={locale} value={locale}>
-            {locale === 'it' ? 'Italiano' : 'English'}
+            English
           </option>
         ))}
       </select>

@@ -21,7 +21,7 @@ const defaultConfig = {
 };
 
 export function LocaleWrapper({ children, messages, locale }: Props) {
-  // Enhance messages with default instructions for Italian
+  // Enhance messages with default instructions
   const enhancedMessages = {
     ...messages,
     system: {

@@ -10,7 +10,7 @@ export default function Demo() {
   const locale = useLocale();
 
   const navigateToRole = (role: 'seller' | 'buyer') => {
-    router.push(`/en/demo/${role}`);
+    router.push(`/${locale}/demo/${role}`);
   };
 
   return (

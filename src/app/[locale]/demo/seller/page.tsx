@@ -19,7 +19,7 @@ export default async function SellerPage() {
           <div className="max-w-4xl mx-auto space-y-6">
             <div className="flex justify-between items-center mb-8">
               <Link
-                href="/en/demo"
+                href={`/${locale}/demo`}
                 className="text-blue-500 hover:text-blue-700 flex items-center"
               >
                 <span className="mr-2">←</span> {t('backToHome')}
