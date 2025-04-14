@@ -1,0 +1,67 @@
+{
+  "RoleSelection": {
+    "title": "Sales Sparring Partner AI",
+    "subtitle": "Choose your role to start training",
+    "subtitle2": "Optimized for italian speaking audience but you can also ask to speak english.",
+    "seller": {
+      "title": "Train as Seller",
+      "description": "Improve your sales and persuasion techniques",
+      "benefit1": "Learn to handle objections",
+      "benefit2": "Refine your negotiation skills",
+      "benefit3": "Develop effective sales approaches"
+    },
+    "buyer": {
+      "title": "Train as Buyer",
+      "description": "Enhance your purchasing negotiation skills",
+      "benefit1": "Learn to evaluate proposals critically",
+      "benefit2": "Develop effective negotiation strategies",
+      "benefit3": "Get the best value for your purchases"
+    }
+  },
+  "HomePage": {
+    "backToHome": "Back to Home",
+    "microphoneInfo": "Make sure your microphone is connected and enabled",
+    "sellerTitle": "Seller Training",
+    "sellerSubtitle": "Practice your sales techniques with an AI assistant",
+    "sellerSubtitle2": "Optimized for italian speaking audience but you can also ask to speak english.",
+    "buyerTitle": "Buyer Training",
+    "buyerSubtitle": "Practice your negotiation techniques with an AI assistant",
+    "buyerSubtitle2": "Optimized for italian speaking audience but you can also ask to speak english."
+
+  },
+  "ControlPanel": {
+    "start": "Start",
+    "stop": "Stop",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "promptLabelFull": "Full Mode",
+    "promptDescriptionFull": "Complete version with detailed conversation flow",
+    "promptLabelLight": "Light Mode",
+    "promptDescriptionLight": "Streamlined version for quick practice",
+    "promptLabelDiagram": "Diagram Mode",
+    "promptDescriptionDiagram": "Includes conversation flow diagram"
+  },
+  "StatusBar": {
+    "statusLabel": "Status:",
+    "statusActive": "Active",
+    "statusReady": "Ready",
+    "costLabel": "Cost:",
+    "tokensLabel": "Tokens:",
+    "micLabel": "Mic:",
+    "micActive": "Active",
+    "micMuted": "Muted",
+    "micWarning": "If it doesn't start, press Start again"
+  },
+  "ChatMessages": {
+    "you": "You",
+    "assistant": "Assistant",
+    "system": "System",
+    "transcript": "transcript",
+    "typing": "typing...",
+    "downloadMarkdown": "Download Markdown"
+  },
+  "system": {
+    "defaultInstructions": "You are a friendly AI assistant. Respond in English unless otherwise specified.",
+    "preferredLanguage": "en"
+  }
+}

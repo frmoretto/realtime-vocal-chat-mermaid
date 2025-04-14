@@ -1,0 +1,107 @@
+'use client';
+
+import { useAppState } from '@/contexts/AppContext';
+import { useTranslations } from 'next-intl';
+import { cn } from '@/lib/utils';
+import { ChatMessage } from '@/types/config'; // Import ChatMessage type
+
+// Helper function to format messages to Markdown
+const formatMessagesToMarkdown = (messages: ChatMessage[]): string => {
+  return messages
+    .map((message) => {
+      const timestamp = message.timestamp.toLocaleString();
+      const roleLabel = message.role === 'user' ? 'User' : 'Assistant';
+      const typeLabel = message.type === 'transcript' ? ' (Transcript)' : '';
+      return `**${roleLabel}${typeLabel}** (${timestamp}):\n\n${message.content}\n\n---\n`;
+    })
+    .join('');
+};
+
+export function ChatMessages() {
+  const t = useTranslations('ChatMessages');
+  const state = useAppState();
+
+  const handleDownload = () => {
+    const markdownContent = formatMessagesToMarkdown(state.messages);
+    const blob = new Blob([markdownContent], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    link.download = `conversation-${timestamp}.md`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      {/* Download Button */}
+      {state.messages.length > 0 && (
+        <div className="flex justify-end mb-2">
+          <button
+            onClick={handleDownload}
+            className="px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 text-sm"
+          >
+            {t('downloadMarkdown')}
+          </button>
+        </div>
+      )}
+
+      <div className="flex flex-col gap-4 p-4 bg-white rounded-lg shadow max-h-[500px] overflow-y-auto">
+        {/* Error messages */}
+        {state.errors.map((error, index) => (
+          <div
+            key={`${error.time.getTime()}-${index}`}
+            className="p-2 text-sm bg-red-100 text-red-700 rounded"
+          >
+            [{error.time.toLocaleTimeString()}] {error.source}: {error.message}
+          </div>
+        ))}
+
+        {/* Chat messages */}
+        <div className="flex flex-col gap-4">
+          {state.messages.map((message) => (
+            <div
+              key={message.id}
+              className={cn(
+                "p-4 rounded-lg max-w-[80%]",
+                message.role === 'user' ? "ml-auto bg-blue-500 text-white" :
+                message.role === 'assistant' ? "bg-gray-100 text-gray-800" :
+                "w-full bg-gray-50 text-gray-600 text-sm italic" // System messages
+              )}
+            >
+              <div className="flex items-center gap-2 mb-1 text-sm opacity-75">
+                {message.role === 'user' ? t('you') :
+                 message.role === 'assistant' ? t('assistant') :
+                 t('system')}
+                {message.type === 'transcript' && (
+                  <span className="text-xs">({t('transcript')})</span>
+                )}
+                <span className="text-xs">
+                  {message.timestamp.toLocaleTimeString()}
+                </span>
+              </div>
+              <div className="whitespace-pre-wrap break-words">
+                {message.content}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Current response (typing effect) */}
+        {state.currentResponse && (
+          <div className="bg-gray-100 text-gray-800 p-4 rounded-lg max-w-[80%] animate-pulse">
+            <div className="flex items-center gap-2 mb-1 text-sm opacity-75">
+              {t('assistant')} ({t('typing')})
+            </div>
+            <div className="whitespace-pre-wrap break-words">
+              {state.currentResponse}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
