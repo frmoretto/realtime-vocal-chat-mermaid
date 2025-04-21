@@ -102,7 +102,7 @@ export default function Demo() {
 
             <button
               onClick={startChallenge}
-              className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:shadow-xl transition duration-300"
+              className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:shadow-xl transition duration-300 cursor-pointer"
             >
               Start the Challenge
             </button>
