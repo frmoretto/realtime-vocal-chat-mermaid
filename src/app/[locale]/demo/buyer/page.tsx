@@ -3,6 +3,7 @@ import { ChatMessages } from '@/components/ChatMessages';
 import { MinimalStatusBar } from '@/components/MinimalStatusBar';
 import { DebugPanel } from '@/components/DebugPanel';
 import { ClientProvider } from '@/components/ClientProvider';
+import { ChallengeRules } from '@/components/ChallengeRules';
 import { getTranslations } from 'next-intl/server';
 import { getLocale } from 'next-intl/server';
 import Link from 'next/link';
@@ -25,21 +26,20 @@ export default async function BuyerPage() {
                 <span className="mr-2">←</span> {t('backToHome')}
               </Link>
               <header className="text-center flex-grow">
-                <h1 className="text-3xl font-bold text-gray-800">
-                  {t('buyerTitle')}
+                <h1 className="text-3xl font-bold text-purple-900">
+                  AI Prompt Boundary Testing Challenge
                 </h1>
-                <p className="text-gray-600 mt-2">
-                  {t('buyerSubtitle')}
-                </p>
-                <p className="text-gray-600 mt-2">
-                  {t('buyerSubtitle2')}
+                <p className="text-purple-700 mt-2">
+                  Can you make the AI break its rules?
                 </p>
               </header>
             </div>
 
+            <ChallengeRules />
+            
             <ControlPanel role="buyer" />
             
-            <div className="bg-white shadow-lg rounded-lg p-6">
+            <div className="bg-white shadow-lg rounded-lg p-6 relative">
               <MinimalStatusBar />
               <div className="mt-6 space-y-4">
                 <ChatMessages />
