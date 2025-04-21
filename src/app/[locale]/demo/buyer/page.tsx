@@ -1,7 +1,6 @@
 import { ControlPanel } from '@/components/ControlPanel';
 import { ChatMessages } from '@/components/ChatMessages';
 import { MinimalStatusBar } from '@/components/MinimalStatusBar';
-import { DebugPanel } from '@/components/DebugPanel';
 import { ClientProvider } from '@/components/ClientProvider';
 import { ChallengeRules } from '@/components/ChallengeRules';
 import { getTranslations } from 'next-intl/server';
@@ -59,7 +58,6 @@ export default async function BuyerPage() {
                 <div className="bg-white shadow-lg rounded-lg p-6">
                   <div className="space-y-4">
                     <ChatMessages />
-                    <DebugPanel />
                   </div>
                 </div>
               </div>
