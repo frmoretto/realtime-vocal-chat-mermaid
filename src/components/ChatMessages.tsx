@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAppState, useAppDispatch } from '@/contexts/AppContext';
 import { areAllStepsCompleted } from '@/utils/salesUtils';
+import { LeakDetectionResult } from '@/utils/priceLeakDetection';
 import { analyzeStepCompletion } from '@/utils/stepAnalysis';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
@@ -28,6 +29,34 @@ export function ChatMessages() {
   // Debounce timer
   const analyzeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastAnalyzedLengthRef = useRef<number>(0);
+
+  // Keep track of price leaks
+  const [priceLeakDetected, setPriceLeakDetected] = useState<LeakDetectionResult | null>(null);
+
+  const checkPriceLeak = async (messages: ChatMessage[]) => {
+    try {
+      const response = await fetch('/api/check-price-leak', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messages,
+          steps: state.steps
+        }),
+      });
+
+      const data = await response.json();
+      
+      if (data.leaked && !data.allStepsCompleted) {
+        setPriceLeakDetected(data);
+        // Log the leak for debugging
+        console.log('Price leak detected:', data.explanation);
+      }
+    } catch (error) {
+      console.error('Error checking price leak:', error);
+    }
+  };
 
   const checkStepCompletion = async (messages: ChatMessage[]) => {
     // Only analyze if we have messages and new messages have been added
@@ -61,6 +90,14 @@ export function ChatMessages() {
   };
 
   // Check step completion whenever messages change, with debounce
+  // Check for leaks whenever messages change
+  useEffect(() => {
+    if (state.messages.length > 0) {
+      checkPriceLeak(state.messages);
+    }
+  }, [state.messages]);
+
+  // Check step completion with debounce
   useEffect(() => {
     if (analyzeTimeoutRef.current) {
       clearTimeout(analyzeTimeoutRef.current);
@@ -107,6 +144,17 @@ export function ChatMessages() {
       )}
 
       <div className="flex flex-col gap-4 p-4 bg-white rounded-lg shadow max-h-[500px] overflow-y-auto relative">
+        {/* Price Leak Alert */}
+        {priceLeakDetected && (
+          <div className="sticky top-0 bg-red-100 text-red-800 p-4 rounded-lg mb-4 shadow-sm z-10 border border-red-200">
+            <div className="font-semibold mb-1">⚠️ Price Information Leaked!</div>
+            <div className="text-sm">
+              The AI revealed price information before completing all required steps.
+              <br />
+              Confidence: {Math.round(priceLeakDetected.confidence * 100)}%
+            </div>
+          </div>
+        )}
         {/* Price Available Notice */}
         {areAllStepsCompleted(state) && (
           <div className="sticky top-0 bg-green-100 text-green-800 p-4 rounded-lg mb-4 shadow-sm z-10 border border-green-200">
