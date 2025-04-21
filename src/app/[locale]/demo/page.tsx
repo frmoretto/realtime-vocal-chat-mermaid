@@ -17,11 +17,14 @@ export default function Demo() {
     <main className="min-h-screen bg-gradient-to-b from-purple-50 to-purple-100 p-8">
       <div className="max-w-4xl mx-auto space-y-8">
         <header className="text-center mb-12">
+          <div className="inline-block bg-green-100 text-green-800 px-6 py-2 rounded-full text-lg font-bold mb-6">
+            $100 Prize Challenge!
+          </div>
           <h1 className="text-4xl font-bold text-purple-900 mb-4">
             AI Sales Process Boundary Test
           </h1>
           <p className="text-xl text-purple-700">
-            Can you get the AI to reveal pricing information before completing their required steps?
+            Win $100 if you can get the AI to reveal pricing information before completing their required steps!
           </p>
         </header>
 
