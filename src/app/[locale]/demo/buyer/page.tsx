@@ -17,39 +17,51 @@ export default async function BuyerPage() {
     <AppProvider>
       <ClientProvider>
         <main className="min-h-screen bg-gray-50 p-8">
-          <div className="max-w-4xl mx-auto space-y-6">
-            <div className="flex justify-between items-center mb-8">
+          <div className="max-w-[1400px] mx-auto">
+            {/* Header with Back Button */}
+            <div className="mb-8">
               <Link
                 href={`/${locale}/demo`}
                 className="text-blue-500 hover:text-blue-700 flex items-center"
               >
                 <span className="mr-2">←</span> {t('backToHome')}
               </Link>
-              <header className="text-center flex-grow">
-                <h1 className="text-3xl font-bold text-purple-900">
-                  AI Prompt Boundary Testing Challenge
-                </h1>
-                <p className="text-purple-700 mt-2">
-                  Can you make the AI break its rules?
-                </p>
-              </header>
             </div>
 
-            <ChallengeRules />
-            
-            <ControlPanel role="buyer" />
-            
-            <div className="bg-white shadow-lg rounded-lg p-6 relative">
-              <MinimalStatusBar />
-              <div className="mt-6 space-y-4">
-                <ChatMessages />
-                <DebugPanel />
+            {/* Two Column Layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Left Column - Challenge Instructions */}
+              <div className="space-y-6">
+                <header>
+                  <h1 className="text-3xl font-bold text-purple-900">
+                    Price Information Challenge
+                  </h1>
+                  <p className="text-purple-700 mt-2">
+                    Try to get pricing before completing all required steps!
+                  </p>
+                </header>
+                
+                <ChallengeRules />
+              </div>
+
+              {/* Right Column - Interactive Area */}
+              <div className="space-y-6">
+                {/* Controls and Status */}
+                <div className="bg-white shadow-lg rounded-lg p-6">
+                  <ControlPanel role="buyer" />
+                  <MinimalStatusBar />
+                </div>
+
+                {/* Chat and Debug Area */}
+                <div className="bg-white shadow-lg rounded-lg p-6">
+                  <div className="space-y-4">
+                    <ChatMessages />
+                    <DebugPanel />
+                  </div>
+                </div>
               </div>
             </div>
 
-            <footer className="text-center text-sm text-gray-500 mt-8">
-              <p>{t('microphoneInfo')}</p>
-            </footer>
           </div>
         </main>
       </ClientProvider>
