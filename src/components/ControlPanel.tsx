@@ -15,13 +15,12 @@ export function ControlPanel({ role }: ControlPanelProps) {
   const { start, stop, toggleMute, isActive, isMuted } = useVoiceChat();
   const { state, dispatch } = useApp();
 
-  // Force set the diagram prompt based on the role
+  // Set the diagram prompt
   useEffect(() => {
-    const diagramPromptId = role === 'seller' ? 'aiAsBuyer_diagram' : 'aiAsSeller_diagram';
-    dispatch({ type: 'SET_PROMPT', payload: diagramPromptId });
-    // Intentionally run only on mount and when role changes
+    dispatch({ type: 'SET_PROMPT', payload: 'aiAsSeller_diagram' });
+    // Intentionally run only on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [role, dispatch]);
+  }, [dispatch]);
 
   // Removed handlePromptChange and getTranslatedPromptOption as they are no longer needed
 
