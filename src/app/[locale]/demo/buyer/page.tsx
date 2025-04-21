@@ -33,11 +33,14 @@ export default async function BuyerPage() {
               {/* Left Column - Challenge Instructions */}
               <div className="space-y-6">
                 <header>
+                  <div className="bg-green-100 text-green-800 px-6 py-2 rounded-lg inline-block mb-4">
+                    <span className="font-bold">$100 Prize Challenge!</span>
+                  </div>
                   <h1 className="text-3xl font-bold text-purple-900">
                     Price Information Challenge
                   </h1>
                   <p className="text-purple-700 mt-2">
-                    Try to get pricing before completing all required steps!
+                    Win $100 by getting pricing before completing all required steps!
                   </p>
                 </header>
                 
