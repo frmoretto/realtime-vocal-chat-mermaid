@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useReducer, ReactNode } from 'react';
-import { Config, AppState, ChatMessage } from '@/types/config';
+import { Config, AppState, ChatMessage, Step } from '@/types/config';
 import { PromptType } from '@/types/prompt';
 
 interface AppContextType {
@@ -21,6 +21,7 @@ export type AppAction =
   | { type: 'UPDATE_CONFIG'; payload: Partial<Config> }
   | { type: 'SET_PROMPT'; payload: PromptType }
   | { type: 'ADD_MESSAGE'; payload: ChatMessage }
+  | { type: 'UPDATE_STEP'; payload: { index: number; completed: boolean } }
   | { type: 'UPDATE_LAST_MESSAGE'; payload: { role: 'user' | 'assistant'; content: string } }
   | { type: 'CLEAR_MESSAGES' }
   | { type: 'ADD_DEBUG'; payload: { message: string; type: 'info' | 'warning' | 'error' } };
@@ -31,7 +32,7 @@ const defaultConfig: Config = {
   temperature: 0.7,
   max_tokens: 200,
   instructions: 'You are a friendly assistant.', // This might be overridden by specific prompts
-  selectedPrompt: 'aiAsBuyer_full', // Updated default prompt ID (AI plays Buyer)
+  selectedPrompt: 'aiAsSeller_diagram',
 };
 
 const initialState: AppState = {
@@ -43,6 +44,13 @@ const initialState: AppState = {
   currentResponse: '',
   messages: [],
   debugMessages: [],
+  steps: [
+    { name: "Introduction & Permission", completed: false },
+    { name: "Discovery Questions", completed: false },
+    { name: "Pain Point Identification", completed: false },
+    { name: "Value Proposition", completed: false },
+    { name: "Handle Objections", completed: false },
+  ],
   selectedPrompt: defaultConfig.selectedPrompt, // Use default from config
 };
 
@@ -114,6 +122,15 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         messages,
+      };
+    case 'UPDATE_STEP':
+      return {
+        ...state,
+        steps: state.steps.map((step, idx) =>
+          idx === action.payload.index
+            ? { ...step, completed: action.payload.completed }
+            : step
+        ),
       };
     case 'CLEAR_MESSAGES': // Handle clearing messages
       return { ...state, messages: [], currentResponse: '' };

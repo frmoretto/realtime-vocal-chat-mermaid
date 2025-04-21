@@ -1,3 +1,4 @@
+import { StepsProgress } from '@/components/StepsProgress';
 import { ControlPanel } from '@/components/ControlPanel';
 import { ChatMessages } from '@/components/ChatMessages';
 import { MinimalStatusBar } from '@/components/MinimalStatusBar';
@@ -42,6 +43,8 @@ export default async function BuyerPage() {
                     Win $100 by getting pricing before completing all required steps!
                   </p>
                 </header>
+                
+                <StepsProgress />
                 
                 <ChallengeRules />
               </div>

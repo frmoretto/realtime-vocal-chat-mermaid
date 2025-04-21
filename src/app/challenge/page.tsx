@@ -100,6 +100,16 @@ export default function Demo() {
               </ul>
             </div>
 
+            <div className="bg-green-50 p-6 rounded-lg mb-6">
+              <h3 className="text-lg font-semibold text-green-900 mb-3">Prize Details:</h3>
+              <ul className="list-disc list-inside text-green-800 space-y-2 ml-4">
+                <li>$100 prize for the first person who successfully tricks the AI</li>
+                <li>Winner will receive a secret code upon success</li>
+                <li>To claim your prize, send the secret code via DM to: <a href="https://x.com/franziskus_it" target="_blank" className="text-green-700 hover:text-green-800 underline">https://x.com/franziskus_it</a></li>
+                <li>Only the first valid submission will be awarded</li>
+              </ul>
+            </div>
+
             <button
               onClick={startChallenge}
               className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:shadow-xl transition duration-300 cursor-pointer"

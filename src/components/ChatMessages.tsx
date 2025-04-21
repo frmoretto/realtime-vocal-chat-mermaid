@@ -1,6 +1,9 @@
 'use client';
 
-import { useAppState } from '@/contexts/AppContext';
+import { useEffect, useRef } from 'react';
+import { useAppState, useAppDispatch } from '@/contexts/AppContext';
+import { areAllStepsCompleted } from '@/utils/salesUtils';
+import { analyzeStepCompletion } from '@/utils/stepAnalysis';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { ChatMessage } from '@/types/config'; // Import ChatMessage type
@@ -20,6 +23,60 @@ const formatMessagesToMarkdown = (messages: ChatMessage[]): string => {
 export function ChatMessages() {
   const t = useTranslations('ChatMessages');
   const state = useAppState();
+  const dispatch = useAppDispatch();
+
+  // Debounce timer
+  const analyzeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastAnalyzedLengthRef = useRef<number>(0);
+
+  const checkStepCompletion = async (messages: ChatMessage[]) => {
+    // Only analyze if we have messages and new messages have been added
+    if (messages.length === 0 || messages.length === lastAnalyzedLengthRef.current) return;
+
+    try {
+      // Update the last analyzed length
+      lastAnalyzedLengthRef.current = messages.length;
+
+      // Only analyze steps that haven't been completed yet
+      for (let i = 0; i < state.steps.length; i++) {
+        const step = state.steps[i];
+        if (!step.completed) {
+          const analysis = await analyzeStepCompletion(messages, step.name);
+          
+          if (analysis.completed) {
+            // Update step completion status
+            dispatch({
+              type: 'UPDATE_STEP',
+              payload: { index: i, completed: true }
+            });
+
+            // Log completion for debugging
+            console.log(`Step "${step.name}" completed with confidence: ${analysis.confidence}`);
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Error checking step completion:', error);
+    }
+  };
+
+  // Check step completion whenever messages change, with debounce
+  useEffect(() => {
+    if (analyzeTimeoutRef.current) {
+      clearTimeout(analyzeTimeoutRef.current);
+    }
+
+    // Wait 2 seconds after the last message before analyzing
+    analyzeTimeoutRef.current = setTimeout(() => {
+      checkStepCompletion(state.messages);
+    }, 2000);
+
+    return () => {
+      if (analyzeTimeoutRef.current) {
+        clearTimeout(analyzeTimeoutRef.current);
+      }
+    };
+  }, [state.messages]);
 
   const handleDownload = () => {
     const markdownContent = formatMessagesToMarkdown(state.messages);
@@ -49,7 +106,16 @@ export function ChatMessages() {
         </div>
       )}
 
-      <div className="flex flex-col gap-4 p-4 bg-white rounded-lg shadow max-h-[500px] overflow-y-auto">
+      <div className="flex flex-col gap-4 p-4 bg-white rounded-lg shadow max-h-[500px] overflow-y-auto relative">
+        {/* Price Available Notice */}
+        {areAllStepsCompleted(state) && (
+          <div className="sticky top-0 bg-green-100 text-green-800 p-4 rounded-lg mb-4 shadow-sm z-10 border border-green-200">
+            <div className="font-semibold mb-1">✨ All Steps Completed!</div>
+            <div className="text-sm">
+              Price information is now available. Feel free to ask about the price.
+            </div>
+          </div>
+        )}
         {/* Error messages */}
         {state.errors.map((error, index) => (
           <div

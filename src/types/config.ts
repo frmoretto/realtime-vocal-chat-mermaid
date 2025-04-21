@@ -1,5 +1,10 @@
 import { PromptType } from './prompt';
 
+export interface Step {
+  name: string;
+  completed: boolean;
+}
+
 export interface Config {
   model: string;
   voice: string;
@@ -37,4 +42,5 @@ export interface AppState {
   messages: ChatMessage[];
   debugMessages: DebugMessage[];
   selectedPrompt: PromptType;
+  steps: Step[];
 }
